@@ -1,38 +1,100 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.container {
+  text-align: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+h1 {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+button {
+  margin: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6c5ce7;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #a29bfe;
+  transform: scale(1.05);
+}
+
+.active {
+  background: #00cec9 !important;
+}
+
+.board {
+  display: inline-block;
+  margin: 25px auto;
+  padding: 10px;
+  background: #222;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  transition: transform 0.2s;
+  color: #000;
+}
+
+.cell.white { background-color: #f0d9b5; }
+.cell.black { background-color: #b58863; }
+
+.cell:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.step {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.knight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+}
+
+p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.highlight {
+  box-shadow: inset 0 0 10px 3px #00ff99;
+  transition: 0.3s;
+}
+
+.selected {
+  box-shadow: inset 0 0 15px 4px #ffeaa7;
+  background: rgba(255, 234, 167, 0.3) !important;
 }

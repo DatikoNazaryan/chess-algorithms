@@ -1,23 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import QueensSolver from "./components/QueensSolver";
+import KnightTour from "./components/KnightTour";
+import "./App.css";
 
 function App() {
+  const [mode, setMode] = useState("queens");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Chess Algorithms</h1>
+      <div>
+        <button className={mode==="queens"?"active":""} onClick={() => setMode("queens")}>N-Queens</button>
+        <button className={mode==="knight"?"active":""} onClick={() => setMode("knight")}>Knight Tour</button>
+      </div>
+      {mode==="queens" ? <QueensSolver /> : <KnightTour />}
     </div>
   );
 }
